@@ -46,6 +46,10 @@ function addFontSizeListener(main) {
 
 function addKeyListener(previousUrl, nextUrl, main) {
     document.addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey) {
+            return;
+        }
+
         const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
         if (['ArrowLeft', 'Backspace', 'p'].includes(key) && previousUrl !== null) {
