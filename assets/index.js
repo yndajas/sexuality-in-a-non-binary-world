@@ -57,11 +57,11 @@ function addKeyListener(previousUrl, nextUrl, main) {
         } else if (key === 'KeyI') {
             setFontSize(main, 'plus');
         } else if (key === 'KeyH') {
-            window.location.href = `${window.location.protocol}//${window.location.host}`;
+            window.location.href = document.getElementById('home-link').href;
         } else if (key === 'KeyR') {
-            window.location.href = `${window.location.protocol}//${window.location.host}/references`;
+            window.location.href = document.getElementById('references-link').href;
         } else if (key === 'KeyC') {
-            window.location.href = `${window.location.protocol}//${window.location.host}/contents`;
+            window.location.href = document.getElementById('contents-link').href;
         }
     })
 }
