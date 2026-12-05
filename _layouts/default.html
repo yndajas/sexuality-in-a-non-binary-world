@@ -14,24 +14,24 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
         <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
         <!-- Google Trends -->
-        <script type="text/javascript" src="https://ssl.gstatic.com/trends_nrtr/2431_RC04/embed_loader.js"></script>
+        <script type="text/javascript" src="https://ssl.gstatic.com/trends_nrtr/4640_RC01/embed_loader.js"></script>
         <!-- styles and scripts -->
-        <link rel="stylesheet" href="/assets/styles.css">
-        <script type="application/javascript" src="/assets/index.js" charset="UTF-8"></script>
+        <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
+        <script type="application/javascript" src="{{ '/assets/index.js' | relative_url }}" charset="UTF-8"></script>
         <!-- favicon -->
-        <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
-        <link rel="manifest" href="/assets/images/favicon/site.webmanifest">
-        <link rel="mask-icon" href="/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
-        <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/favicon/apple-touch-icon.png' | relative_url }}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon/favicon-32x32.png' | relative_url }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon/favicon-16x16.png' | relative_url }}">
+        <link rel="manifest" href="{{ '/assets/images/favicon/site.webmanifest' | relative_url }}">
+        <link rel="mask-icon" href="{{ '/assets/images/favicon/safari-pinned-tab.svg' | relative_url }}" color="#5bbad5">
+        <link rel="shortcut icon" href="{{ '/assets/images/favicon/favicon.ico' | relative_url }}">
         <meta name="msapplication-TileColor" content="#f8bbd0">
-        <meta name="msapplication-config" content="/assets/images/favicon/browserconfig.xml">
+        <meta name="msapplication-config" content="{{ '/assets/images/favicon/browserconfig.xml' | relative_url }}">
         <meta name="theme-color" content="#f8bbd0">
     </head>
     <body>
         <div id='image'>
-            <img src='/assets/images/watercolour2_quality8.jpg' alt='watercolour image with irregular shaped blocks of pink, blue, orange and green in different shades/strengths of colour'>
+            <img src='{{ "/assets/images/watercolour2_quality8.jpg" | relative_url }}' alt='watercolour image with irregular shaped blocks of pink, blue, orange and green in different shades/strengths of colour'>
         </div>
         <div id='content'>
             <header>
@@ -57,22 +57,22 @@
                     <div class="container">
                         <ul id="home" class="navbar-nav d-block page-control">
                             <span class="navbar-text">
-                                <a href="/" title="Home (shortkey: H)">🏠</a>
+                                <a id="home-link" href="{{ '/' | relative_url }}" title="Home (shortkey: H)">🏠</a>
                             </span>
                             <span class="navbar-text">
-                                <a href="/references" title="References (shortkey: R)">📚</a>
+                                <a id="references-link" href="{{ '/references' | relative_url }}" title="References (shortkey: R)">📚</a>
                             </span>
                             <span class="navbar-text">
-                                <a href="/contents" title="Contents (shortkey: C)">📖</a>
+                                <a id="contents-link" href="{{ '/contents' | relative_url }}" title="Contents (shortkey: C)">📖</a>
                             </span>
                         </ul>
                         <ul class="navbar-nav d-block page-control">
                             <span class="navbar-text">
                                 {% if page.previous %}
-                                    <a id="previous" href="/{{ page.previous }}" title="Previous (shortkeys: left, backspace, P)">◀</a>
+                                    <a id="previous" href="{{ '/' | append: page.previous | relative_url }}" title="Previous (shortkeys: left, backspace, P)">◀</a>
                                 {% endif %}
                                 {% if page.next %}
-                                    &nbsp;<a id="next" href="/{{ page.next }}" title="Next (shortkeys: right, space, N)">▶</a>
+                                    &nbsp;<a id="next" href="{{ '/' | append: page.next | relative_url }}" title="Next (shortkeys: right, space, N)">▶</a>
                                 {% endif %}
                             </span>
                         </ul>
