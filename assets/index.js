@@ -46,21 +46,21 @@ function addFontSizeListener(main) {
 
 function addKeyListener(previousUrl, nextUrl, main) {
     document.addEventListener('keydown', e => {
-        const key = e.code;
+        const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
-        if (['ArrowLeft', 'Backspace', 'KeyP'].includes(key) && previousUrl !== null) {
+        if (['ArrowLeft', 'Backspace', 'p'].includes(key) && previousUrl !== null) {
             window.location.href = previousUrl;
-        } else if (['ArrowRight', 'Space', 'KeyN'].includes(key) && nextUrl !== null) {
+        } else if (['ArrowRight', ' ', 'n'].includes(key) && nextUrl !== null) {
             window.location.href = nextUrl;
-        } else if (key === 'KeyD') {
+        } else if (key === 'd') {
             setFontSize(main, 'minus');
-        } else if (key === 'KeyI') {
+        } else if (key === 'i') {
             setFontSize(main, 'plus');
-        } else if (key === 'KeyH') {
+        } else if (key === 'h') {
             window.location.href = document.getElementById('home-link').href;
-        } else if (key === 'KeyR') {
+        } else if (key === 'r') {
             window.location.href = document.getElementById('references-link').href;
-        } else if (key === 'KeyC') {
+        } else if (key === 'c') {
             window.location.href = document.getElementById('contents-link').href;
         }
     })
